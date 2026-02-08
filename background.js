@@ -1,10 +1,10 @@
-// ===== BACKGROUND SERVICE WORKER v8.0 =====
+// ===== BACKGROUND SERVICE WORKER v1.0 =====
 // Ye frames ke beech communication handle karta hai
 // Aur scripts ko force inject karta hai all frames mein
 
 console.log("[AutoAdvance] Background service worker started");
 
-// Content scripts se messages receive karo
+// CONTENT SCRIPTS SE MESSAGES RECEIVE KARO
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     console.log("[AutoAdvance] Background received:", message, "from tab:", sender.tab?.id);
 
@@ -21,13 +21,13 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
 });
 
-// Jab tab update ho, script inject karo
+// JAB TAB UPDATE HO, SCRIPT INJECT KARO
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
     if (changeInfo.status === 'complete' && tab.url) {
         if (tab.url.includes('onwingspan.com') || tab.url.includes('techademy.com')) {
             console.log("[AutoAdvance] Injecting into tab:", tab.url);
 
-            // All frames mein inject karo
+            // INJECT IN ALL FRAMES
             chrome.scripting.executeScript({
                 target: { tabId: tabId, allFrames: true },
                 files: ['content.js']

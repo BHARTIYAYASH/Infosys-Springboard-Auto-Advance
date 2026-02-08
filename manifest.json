@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Infosys Auto-Advance",
-  "version": "6.0",
+  "version": "1.0",
   "description": "Auto-advances to next video when current ends",
   "permissions": [
     "activeTab",

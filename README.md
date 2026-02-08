@@ -73,7 +73,7 @@ To see what the extension is doing:
 4. You will see messages like:
 
 ```
-[AutoAdvance] v8.0 loaded | MAIN PAGE
+[AutoAdvance] v1.0 loaded | MAIN PAGE
 [AutoAdvance] Watching video. Duration: 480
 [AutoAdvance] Progress: 25% | Remaining: 360.0s
 [AutoAdvance] Progress: 50% | Remaining: 240.0s
@@ -130,14 +130,7 @@ const MAX_PLAY_ATTEMPTS = 3;        // Maximum play button click attempts
 
 ---
 
-## Version History
 
-- **v8.0**: Stable release with patient mode, proper delays, and clean code
-- **v7.0**: Added auto-play functionality
-- **v6.0**: Added background service worker for cross-frame communication
-- **v1.0 - v5.0**: Initial development and bug fixes
-
----
 
 ## Disclaimer
 
@@ -154,4 +147,4 @@ If you encounter any issues:
 
 ---
 
-**Made with ☕ and code**
+**Built with ❤️ by Yash K**

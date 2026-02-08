@@ -1,4 +1,4 @@
-// ===== INFOSYS AUTO-ADVANCE v8.0 =====
+// ===== INFOSYS AUTO-ADVANCE v1.0 =====
 // Automatic next video advancement for Infosys Springboard
 // Jab video khatam ho jaye, ye extension automatically agla video start kar deta hai
 
@@ -8,24 +8,24 @@
     window.__autoAdvanceLoaded = true;
 
     const isTopFrame = window.self === window.top;
-    console.log("[AutoAdvance] v8.0 loaded |", isTopFrame ? "MAIN PAGE" : "IFRAME");
+    console.log("[AutoAdvance] v1.0 loaded |", isTopFrame ? "MAIN PAGE" : "IFRAME");
 
-    // ============================================
+
     // CONFIGURATION - Yahan se timing adjust kar sakte ho
-    // ============================================
+    
     const MIN_WATCH_TIME = 10;          // Video kam se kam 10 second play hona chahiye
     const WAIT_AFTER_NEXT = 10000;      // Next click karne ke baad 10 second wait karo
     const PLAY_RETRY_DELAY = 3000;      // Play button dhundne mein 3 second ka gap
-    const MAX_PLAY_ATTEMPTS = 3;        // Maximum 3 baar try karo play button click karna
+    const MAX_PLAY_ATTEMPTS = 3;        // Maximum 3 baar try karo play button click karna increase if not working
 
     let videoEndSent = false;           // Track if we already signaled video end
     let isNavigating = false;           // Prevents multiple navigation attempts
-    let lastVideoSrc = '';              // Last video source URL
+    let lastVideoSrc = '';              // Last url
     let playAttempts = 0;               // Counter for play button attempts
 
-    // ============================================
+ 
     // MAIN PAGE LOGIC - Yahan signals receive hote hain
-    // ============================================
+
     if (isTopFrame) {
         console.log("[AutoAdvance] Main page mode - listening for signals...");
 
@@ -45,9 +45,8 @@
         });
     }
 
-    // ============================================
     // GO TO NEXT VIDEO - Next pe click karo aur play karo
-    // ============================================
+    
     function goToNextAndPlay() {
         // Agar pehle se navigate ho raha hai toh ignore karo
         if (isNavigating) {
@@ -77,9 +76,8 @@
         }, WAIT_AFTER_NEXT);
     }
 
-    // ============================================
     // TRY CLICK PLAY - Limited retries ke saath play button click karo
-    // ============================================
+    
     function tryClickPlay() {
         playAttempts++;
 
@@ -108,9 +106,8 @@
         }
     }
 
-    // ============================================
     // VIDEO DETECTION - Videos dhundho aur watch karo
-    // ============================================
+    
     function startWatching() {
         // Har 2 second mein check karo videos ke liye
         setInterval(() => {
@@ -209,9 +206,8 @@
         }
     }
 
-    // ============================================
     // CLICK NEXT BUTTON - Next button dhundo aur click karo
-    // ============================================
+    
     function clickNext() {
         console.log("[AutoAdvance] Next button dhund rahe hain...");
 
@@ -259,9 +255,8 @@
         return false;
     }
 
-    // ============================================
     // CLICK PLAY BUTTON - Play button dhundo aur click karo
-    // ============================================
+    
     function clickPlay() {
         console.log("[AutoAdvance] Play button dhund rahe hain...");
 
@@ -322,9 +317,7 @@
         return false;
     }
 
-    // ============================================
     // UTILITY FUNCTIONS
-    // ============================================
 
     // Check if element visible hai screen pe
     function isVisible(el) {
@@ -336,14 +329,13 @@
             style.visibility !== 'hidden';
     }
 
-    // ============================================
-    // START - Extension shuru karo
-    // ============================================
+    // START
+    
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', startWatching);
     } else {
         startWatching();
     }
 
-    console.log("[AutoAdvance] v8.0 initialized - Ready to auto-advance!");
+    console.log("[AutoAdvance] v1.0 initialized - Ready to auto-advance!");
 })();
