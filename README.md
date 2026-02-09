@@ -17,6 +17,10 @@ This Chrome extension automatically advances to the next video on Infosys Spring
 
 ## Installation Guide
 
+> **⭐️ Pro Tip:**
+> Use [Perplexity Comet](https://www.perplexity.ai/comet) for automatic assignment submission.
+> Also install [Super Video Speed Controller](https://chromewebstore.google.com/detail/super-video-speed-control/chnccghejnflbccphgkncbmllhfljdfa?hl=en) to ensure fast completion!
+
 ### Step 1: Download the Extension
 
 1. Download or clone this folder: `INFOSYS AUTOSCROLL`
